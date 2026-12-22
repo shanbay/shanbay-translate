@@ -4,10 +4,12 @@
 
 <h1 align="center">扇贝翻译插件</h1>
 
-<p align="center">在 Zotero 里把英文论文翻成中英对照 PDF。点击生词查释义，选中长句看翻译。</p>
+<p align="center">在 Zotero 里读英文论文，生成中英对照 PDF，划词翻译、分析长难句、复习生词。</p>
+
+<p align="center"><strong>Zotero 10.x</strong> · Windows / macOS · 无需自行配置 API Key</p>
 
 <p align="center">
-  <a href="https://web.shanbay.com/bay-translate/zotero"><strong>下载 Zotero 版</strong></a>　·　<a href="docs/install.md">安装教程</a>　·　<a href="docs/translate-pdf.md">PDF 全文翻译教程</a>
+  <a href="https://web.shanbay.com/bay-translate/zotero"><strong>官网下载</strong></a> · <a href="docs/install.md">安装教程</a> · <a href="docs/selection.md">划词与长难句</a> · <a href="docs/translate-pdf.md">全文翻译</a>
 </p>
 
 ![扇贝翻译插件生成的左右对照 PDF，左侧是英文原文，右侧是中文译文，可对照图 6、图注和公式](images/bilingual-pdf.png)
@@ -34,7 +36,7 @@
 
 图 6 下方的 **correspond** 是什么意思？点开词卡，会看到“相对应”和“通信”两种释义。读到 *smaller values correspond to a lower envelope*，就能看出这里的 *correspond to* 表示“与……相对应”。
 
-在词卡上可以听英美发音、查看例句，或点「加入生词本」。想看整句话怎么翻译，直接选中原句即可。
+在词卡上可以听英美发音、查看例句，或点「加入生词本」。选中整句后，可以在「翻译」和「长难句分析」之间切换。[查看划词翻译和长难句分析图解](docs/selection.md)
 
 <details>
 <summary>查看 <strong>correspond</strong> 的查词卡片</summary>
@@ -51,7 +53,7 @@
 
 ## 在 Zotero 里生成第一份译文
 
-1. 在 Windows 或 macOS 电脑上[下载安装包](https://web.shanbay.com/bay-translate/zotero)，保留 ZIP 格式，无需解压。
+1. 确认电脑上安装的是 Zotero 10.x，再从[扇贝官网下载](https://web.shanbay.com/bay-translate/zotero) `shanbay-zotero.zip`，无需解压。
 2. 打开 Zotero 10，进入「工具 → 插件」，点击齿轮，选择「从文件安装插件」，选中下载的 ZIP 文件。[查看安装图解](docs/install.md)
 3. 打开文献条目下的英文 PDF，按提示登录扇贝账号。点击阅读器右侧的绿色扇贝图标，选择「左右对照」「逐段对照」或「纯译文」，点击「生成」。[查看操作图解](docs/translate-pdf.md)
 
@@ -61,13 +63,25 @@
 
 ## 常见问题
 
-**已经用扇贝 App 背单词，还要重新注册吗？**
+**Zotero 11 能用吗？**
 
-直接用原有扇贝账号登录即可。在插件的「高亮单词」设置里可以查看当前单词书，选择标记今日单词、生词本、已学词或未学词。
+扇贝翻译插件 0.1.9 支持 Zotero 10.x，暂不支持 Zotero 11。新版兼容情况请看[官方下载页](https://web.shanbay.com/bay-translate/zotero)。
 
-**哪些功能可以免费使用？**
+**在 Zotero 里翻译论文需要申请 API Key 吗？**
 
-点击查词、划词翻译和在学单词高亮可免费使用。PDF 全文翻译有额度限制，具体额度见[会员权益页](https://web.shanbay.com/bay-translate/membership)。
+使用扇贝提供的翻译服务，按提示登录扇贝账号即可，无需申请或填写第三方翻译服务的 API Key。
+
+**已经在用扇贝单词 App，怎么在论文里复习今天背的词？**
+
+用同一个扇贝账号登录，在「设置 → 扇贝翻译 → 高亮单词」中打开「今日单词」。如果只想看自己收藏过的词，单独打开「生词本」即可。
+
+**免费版能翻译多少页？**
+
+PDF 全文翻译按整份文件计算，免费版每份最多 **10 页**，会员每份最多 **200 页**，还需有足够的积分。点击查词、加入生词本和单词书高亮不消耗积分。[查看会员权益](https://web.shanbay.com/bay-translate/membership)
+
+**扫描版 PDF 能翻译吗？**
+
+纯图片的扫描件需要先做文字识别（OCR）。另存为能选中文字的 PDF 后，在 Zotero 中打开新文件再翻译。
 
 ## 关于本仓库
 
