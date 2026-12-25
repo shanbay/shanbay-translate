@@ -4,40 +4,71 @@
 
 <h1 align="center">扇贝翻译插件</h1>
 
-<p align="center">在电脑或 iPad 上对照中英文读网页。读论文时，可以在线翻译 PDF，也可以在 Zotero 里生成双语版。</p>
+<p align="center">在电脑和 iPad 上读双语网页、查词、收藏生词。英文 PDF 可以在线翻译，也能在 Zotero 里生成双语附件。</p>
 
 <p align="center">
   <a href="https://shanbay.github.io/shanbay-translate/"><strong>中文使用指南</strong></a> · <a href="https://shanbay.github.io/shanbay-translate/en/"><strong>English Docs</strong></a>
 </p>
 
 <p align="center">
-  <a href="https://web.shanbay.com/bay-translate/download">下载浏览器插件</a> · <a href="https://web.shanbay.com/bay-translate/zotero">下载 Zotero 插件</a>
+  <a href="https://web.shanbay.com/bay-translate/download">下载浏览器插件</a> · <a href="https://apps.apple.com/cn/app/id6802539928">安装 iPad Safari 扩展</a> · <a href="https://web.shanbay.com/bay-translate/pdf">在线翻译 PDF</a> · <a href="https://web.shanbay.com/bay-translate/zotero">下载 Zotero 插件</a>
 </p>
 
-| 阅读场景 | 使用方法 |
+## 电脑上读英文网页
+
+读同一篇文章，可以先看右侧摘要，再决定要不要读全文。
+
+- **只看摘要**　展开扇贝悬浮球，点[选区翻译](https://shanbay.github.io/shanbay-translate/zh/guide/region.html)。把鼠标移到右侧的 *Key Takeaways*，等边框圈住整块摘要再点一下。
+- **通读全文**　点悬浮球开启[整页翻译](https://shanbay.github.io/shanbay-translate/zh/guide/web-translation.html)，选「双语对照」。读完一段英文，往下就能核对中文。
+
+| 选区翻译 | 整页翻译 |
 | --- | --- |
-| 电脑浏览器 | [整页翻译](https://shanbay.github.io/shanbay-translate/zh/guide/web-translation.html)可逐段对照中英文。只想读其中一段，用[选区翻译](https://shanbay.github.io/shanbay-translate/zh/guide/region.html)点选那一块，其他地方保留原文。 |
-| iPad Safari | 在 Safari 中[启用扇贝翻译插件](https://shanbay.github.io/shanbay-translate/zh/guide/ipad-install.html)，[对照中英文读外刊](https://shanbay.github.io/shanbay-translate/zh/guide/ipad-web.html)，查到的词可以[存进扇贝生词本](https://shanbay.github.io/shanbay-translate/zh/guide/ipad-vocabulary.html)。 |
-| 在线 PDF | 在[扇贝 PDF 翻译](https://web.shanbay.com/bay-translate/pdf)登录后，[上传或导入英文 PDF](https://shanbay.github.io/shanbay-translate/zh/guide/pdf-online.html)，对照阅读后可[导出双语版](https://shanbay.github.io/shanbay-translate/zh/guide/pdf-export.html)。无需安装 Zotero。 |
-| Zotero | 按[安装教程](docs/install.md)装好插件，打开论文即可[翻译全文](docs/translate-pdf.md)或[划词翻译、分析长难句](docs/selection.md)。[译文保存在原文献条目下](https://shanbay.github.io/shanbay-translate/zh/guide/saved-files.html)。 |
+| [![只有右侧摘要显示译文，左侧正文保留英文](images/web-region.png)](images/web-region.png) | [![正文和右侧摘要均显示中英对照](images/web-page.png)](images/web-page.png) |
 
-## 在 Zotero 里对照阅读英文论文
+第一句里有个词 *serendipity*。选中它，点扇贝图标看释义。两支团队碰巧在同一场会议相遇，中文里可以说「机缘巧合」。想记住这个词，点「加入生词本」，晚上打开扇贝单词 App 就能复习。
 
-支持 Windows 和 macOS 上的 **Zotero 10 / 11**，无需自行配置 API Key。生成译文时可以选择左右对照、逐段对照或纯译文。
+[安装与网页翻译图解](docs/browser.md) · [划词、长难句与生词本](docs/web-vocabulary.md) · [高亮正在学的词](https://shanbay.github.io/shanbay-translate/zh/guide/highlights.html)
 
-![扇贝翻译插件生成的左右对照 PDF，左侧是英文原文，右侧是中文译文，可对照图 6、图注和公式](images/bilingual-pdf.png)
+## 在 iPad 的 Safari 里读外刊
 
-**左右对照**　图 6 里的黑色曲线和红色虚线分别代表什么？先看右侧的中文图注，再对照左侧的 *black curve* 和 *red dashed line*。往下读到公式（10.1），也能在同一页核对两边的符号。
+从 [App Store](https://apps.apple.com/cn/app/id6802539928) 安装扇贝翻译插件。在 Safari 里打开文章，轻点搜索栏旁的扩展按钮，进「管理扩展」启用扇贝翻译，允许访问当前网站。刷新后轻点扇贝悬浮球，选「双语对照」。
+
+> Farmers plant hedges to **shelter** young trees from the wind.<br>
+> 农民种植树篱，为幼树挡风。
+
+熟悉的 *shelter* 在这里是动词。选中它，打开扇贝词卡，点「加入生词本」。在手机上用同一个扇贝账号登录，就能在扇贝单词 App 里找到它。
+
+[在 iPad 上启用扩展、查词和复习](docs/ipad-safari.md) · [切换双语和原文](https://shanbay.github.io/shanbay-translate/zh/guide/ipad-web.html)
+
+## 在浏览器里翻译英文 PDF
+
+收到一篇英文论文，可以直接在[扇贝 PDF 翻译](https://web.shanbay.com/bay-translate/pdf)登录，[上传文件或导入网页中的 PDF](https://shanbay.github.io/shanbay-translate/zh/guide/pdf-online.html)。直接上传文件无需安装浏览器扩展或 Zotero。等解析完成，点「开始阅读」，就可以选择左右对照看图表，或逐段对照读摘要。
+
+![网页版 PDF 翻译的上传区，可拖入 PDF 或选择文件](images/online-upload.png)
+
+下次接着读，打开网页里的「我的文档」。要把中英对照版带到组会上，等全文译完后，点「导出 → 左右对照 → 导出 PDF」，从浏览器下载记录打开文件。**阅读时选的排版和导出时选的排版可以不同。**
+
+[上传、导入和导出 PDF](docs/online-pdf.md) · [页数、积分与导出问题](https://shanbay.github.io/shanbay-translate/zh/guide/pdf-help.html)
+
+## 在 Zotero 文献库里保留原文和译文
+
+论文已经在 Zotero 里，想把译文和原文放在一起，可以在 Windows 或 macOS 的 Zotero 10 / 11 中安装扇贝翻译插件。登录扇贝账号即可使用，无需自行配置 API Key。
+
+双击文献条目下的英文 PDF，点阅读器右侧的绿色扇贝图标，选择「左右对照」「逐段对照」或「纯译文」，点「生成」。回到文献库展开原条目，就能看到[新增的译文附件](https://shanbay.github.io/shanbay-translate/zh/guide/saved-files.html)，原 PDF 仍会保留。
+
+![Zotero 生成的左右对照版。左侧英文，右侧中文，可在同一页核对图 6 的图注与公式编号](images/bilingual-pdf.png)
+
+[安装 Zotero 插件](docs/install.md) · [翻译全文与查找附件](docs/translate-pdf.md) · [论文划词与长难句分析](docs/selection.md)
 
 <details>
-<summary><strong>逐段对照</strong>　读一段英文，紧接着看中文，适合用笔记本精读摘要。</summary>
+<summary>查看逐段对照示例</summary>
 
 ![逐段对照模式下，英文段落下方紧跟对应的中文译文](images/paragraphs.jpg)
 
 </details>
 
 <details>
-<summary><strong>纯译文</strong>　先通读中文，找出值得精读的段落。</summary>
+<summary>查看纯译文示例</summary>
 
 <p align="center">
   <img src="images/translated-pdf.png" width="580" alt="同一篇论文第 13 页的纯译文，图 6 下方是中文图注，正文中仍能看到公式和编号">
@@ -45,36 +76,8 @@
 
 </details>
 
-## 在原句里查词、复习生词
-
-图 6 下方的 **correspond** 是什么意思？点开词卡，会看到“相对应”和“通信”两种释义。读到 *smaller values correspond to a lower envelope*，就能看出这里的 *correspond to* 表示“与……相对应”。
-
-在词卡上可以听英美发音、查看例句，或点「加入生词本」。选中整句后，可以在「翻译」和「长难句分析」之间切换。[查看划词翻译和长难句分析图解](docs/selection.md)
-
 <details>
-<summary>查看 <strong>correspond</strong> 的查词卡片</summary>
-
-<p align="center">
-  <img src="images/lookup-correspond.jpg" width="600" alt="点击原文中的 correspond，弹出包含发音、释义、查看例句和加入生词本的词卡">
-</p>
-
-</details>
-
-打开「高亮单词」，论文里正在学的词会被标出来。点一下右下角「生词本」里的 **level**，就能在原文中找到它。这里的 *expected loss level* 指的是“预期损耗水平”。
-
-![Zotero 阅读器中，点击本页生词本里的 level，左侧英文原文的 expected loss level 中出现定位圈](images/word-list.png)
-
-## 在 Zotero 里生成第一份译文
-
-1. 确认电脑上安装的是 Zotero 10 或 11，再从[扇贝官网下载](https://web.shanbay.com/bay-translate/zotero) `shanbay-zotero.zip`，无需解压。
-2. 打开 Zotero，进入「工具 → 插件」，点击齿轮，选择「从文件安装插件」，选中下载的 ZIP 文件。[查看安装图解](docs/install.md)
-3. 打开文献条目下的英文 PDF，按提示登录扇贝账号。点击阅读器右侧的绿色扇贝图标，选择「左右对照」「逐段对照」或「纯译文」，点击「生成」。[查看操作图解](docs/translate-pdf.md)
-
-**译文保存在原文献条目下，原 PDF 会保留。** 下次打开文献库，展开这篇论文，双击想读的版本即可。下图是生成逐段对照译文后的样子。
-
-<img src="images/attachments.png" width="500" alt="同一条目下，PDF 是原文，PDF - 扇贝翻译（逐段对照）是新生成的译文">
-
-## Zotero 常见问题
+<summary>查看 Zotero 常见问题（兼容版本、积分、扫描件等）</summary>
 
 **Zotero 11 能用吗？**
 
@@ -99,6 +102,8 @@
 **扫描版 PDF 能翻译吗？**
 
 纯图片的扫描件需要先做文字识别（OCR）。另存为能选中文字的 PDF 后，在 Zotero 中打开新文件再翻译。
+
+</details>
 
 ## 关于本仓库
 
