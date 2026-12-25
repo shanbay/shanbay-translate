@@ -1,8 +1,8 @@
-# Zotero 10 如何安装扇贝翻译插件？
+# Zotero 10 和 11 如何安装扇贝翻译插件？
 
 在 Windows 或 macOS 上，从[扇贝官网下载 Zotero 版](https://web.shanbay.com/bay-translate/zotero)，再通过 Zotero 的「工具 → 插件 → 从文件安装插件」选中 `shanbay-zotero.zip`。保留 ZIP 格式，无需解压或改后缀。
 
-**先核对版本。** 扇贝翻译插件 0.1.9 支持 Zotero 10.x，暂不支持 Zotero 11。Windows 可在「帮助 → 关于 Zotero」查看版本号，macOS 可在屏幕顶部的「Zotero → 关于 Zotero」查看。
+**先核对版本。** 官网安装包 0.1.11 标明兼容 Zotero 10 和 11。Windows 可在「帮助 → 关于 Zotero」查看版本号，macOS 可在屏幕顶部的「Zotero → 关于 Zotero」查看。
 
 ![下载 ZIP 安装包，在 Zotero 工具菜单中打开插件管理，选择从文件安装](../images/install.jpg)
 
@@ -30,7 +30,7 @@ GitHub 上的「Code → Download ZIP」只会下载本仓库的教程和图片�
 
 | 遇到的情况 | 先检查这里 |
 | --- | --- |
-| 提示插件与当前版本不兼容 | 同时核对 Zotero 和插件的版本。若使用 Zotero 11，请关注官方下载页的兼容性说明。 |
+| 提示插件与当前版本不兼容 | 同时核对 Zotero 和插件的版本。若使用 Zotero 11 和旧版插件 0.1.9，请从官网重新下载安装新版。 |
 | 选不到安装文件，或提示文件无效 | 检查是否下载了官网的原始 ZIP。若只剩解压后的文件夹，请关闭浏览器的自动解压功能后重新下载。 |
 | 只看到标题、作者和摘要 | 当前打开的是文献条目。展开条目，双击 PDF 附件进入阅读器。 |
 | 已打开 PDF，但没有扇贝图标 | 在「工具 → 插件」里确认扇贝翻译插件已启用，再重新打开 PDF。 |
