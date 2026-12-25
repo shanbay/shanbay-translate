@@ -4,13 +4,26 @@
 
 <h1 align="center">扇贝翻译插件</h1>
 
-<p align="center">在 Zotero 里读英文论文，生成中英对照 PDF，划词翻译、分析长难句、复习生词。</p>
-
-<p align="center"><strong>Zotero 10 / 11</strong> · Windows / macOS · 无需自行配置 API Key</p>
+<p align="center">在电脑或 iPad 上对照中英文读网页。读论文时，可以在线翻译 PDF，也可以在 Zotero 里生成双语版。</p>
 
 <p align="center">
-  <a href="https://web.shanbay.com/bay-translate/zotero"><strong>官网下载</strong></a> · <a href="docs/install.md">安装教程</a> · <a href="docs/selection.md">划词与长难句</a> · <a href="docs/translate-pdf.md">全文翻译</a>
+  <a href="https://shanbay.github.io/shanbay-translate/"><strong>中文使用指南</strong></a> · <a href="https://shanbay.github.io/shanbay-translate/en/"><strong>English Docs</strong></a>
 </p>
+
+<p align="center">
+  <a href="https://web.shanbay.com/bay-translate/download">下载浏览器插件</a> · <a href="https://web.shanbay.com/bay-translate/zotero">下载 Zotero 插件</a>
+</p>
+
+| 阅读场景 | 使用方法 |
+| --- | --- |
+| 电脑浏览器 | [整页翻译](https://shanbay.github.io/shanbay-translate/zh/guide/web-translation.html)可逐段对照中英文。只想读其中一段，用[选区翻译](https://shanbay.github.io/shanbay-translate/zh/guide/region.html)点选那一块，其他地方保留原文。 |
+| iPad Safari | 在 Safari 中[启用扇贝翻译插件](https://shanbay.github.io/shanbay-translate/zh/guide/ipad-install.html)，[对照中英文读外刊](https://shanbay.github.io/shanbay-translate/zh/guide/ipad-web.html)，查到的词可以[存进扇贝生词本](https://shanbay.github.io/shanbay-translate/zh/guide/ipad-vocabulary.html)。 |
+| 在线 PDF | 在[扇贝 PDF 翻译](https://web.shanbay.com/bay-translate/pdf)登录后，[上传或导入英文 PDF](https://shanbay.github.io/shanbay-translate/zh/guide/pdf-online.html)，对照阅读后可[导出双语版](https://shanbay.github.io/shanbay-translate/zh/guide/pdf-export.html)。无需安装 Zotero。 |
+| Zotero | 按[安装教程](docs/install.md)装好插件，打开论文即可[翻译全文](docs/translate-pdf.md)或[划词翻译、分析长难句](docs/selection.md)。[译文保存在原文献条目下](https://shanbay.github.io/shanbay-translate/zh/guide/saved-files.html)。 |
+
+## 在 Zotero 里对照阅读英文论文
+
+支持 Windows 和 macOS 上的 **Zotero 10 / 11**，无需自行配置 API Key。生成译文时可以选择左右对照、逐段对照或纯译文。
 
 ![扇贝翻译插件生成的左右对照 PDF，左侧是英文原文，右侧是中文译文，可对照图 6、图注和公式](images/bilingual-pdf.png)
 
@@ -61,7 +74,7 @@
 
 <img src="images/attachments.png" width="500" alt="同一条目下，PDF 是原文，PDF - 扇贝翻译（逐段对照）是新生成的译文">
 
-## 常见问题
+## Zotero 常见问题
 
 **Zotero 11 能用吗？**
 
@@ -89,6 +102,6 @@
 
 ## 关于本仓库
 
-本仓库提供扇贝翻译插件的安装和使用文档。插件未开源，安装包由[扇贝官网](https://web.shanbay.com/bay-translate/zotero)提供。
+本仓库提供扇贝翻译插件的安装和使用文档。插件未开源，请从扇贝官网下载[浏览器插件](https://web.shanbay.com/bay-translate/download)或 [Zotero 插件](https://web.shanbay.com/bay-translate/zotero)。
 
 [扇贝翻译用户使用协议](https://web.shanbay.com/bay-translate/terms)
