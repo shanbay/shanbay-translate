@@ -6,7 +6,7 @@
 
 <p align="center">在 Zotero 里读英文论文，生成中英对照 PDF，划词翻译、分析长难句、复习生词。</p>
 
-<p align="center"><strong>Zotero 10.x</strong> · Windows / macOS · 无需自行配置 API Key</p>
+<p align="center"><strong>Zotero 10 / 11</strong> · Windows / macOS · 无需自行配置 API Key</p>
 
 <p align="center">
   <a href="https://web.shanbay.com/bay-translate/zotero"><strong>官网下载</strong></a> · <a href="docs/install.md">安装教程</a> · <a href="docs/selection.md">划词与长难句</a> · <a href="docs/translate-pdf.md">全文翻译</a>
@@ -53,8 +53,8 @@
 
 ## 在 Zotero 里生成第一份译文
 
-1. 确认电脑上安装的是 Zotero 10.x，再从[扇贝官网下载](https://web.shanbay.com/bay-translate/zotero) `shanbay-zotero.zip`，无需解压。
-2. 打开 Zotero 10，进入「工具 → 插件」，点击齿轮，选择「从文件安装插件」，选中下载的 ZIP 文件。[查看安装图解](docs/install.md)
+1. 确认电脑上安装的是 Zotero 10 或 11，再从[扇贝官网下载](https://web.shanbay.com/bay-translate/zotero) `shanbay-zotero.zip`，无需解压。
+2. 打开 Zotero，进入「工具 → 插件」，点击齿轮，选择「从文件安装插件」，选中下载的 ZIP 文件。[查看安装图解](docs/install.md)
 3. 打开文献条目下的英文 PDF，按提示登录扇贝账号。点击阅读器右侧的绿色扇贝图标，选择「左右对照」「逐段对照」或「纯译文」，点击「生成」。[查看操作图解](docs/translate-pdf.md)
 
 **译文保存在原文献条目下，原 PDF 会保留。** 下次打开文献库，展开这篇论文，双击想读的版本即可。下图是生成逐段对照译文后的样子。
@@ -65,7 +65,7 @@
 
 **Zotero 11 能用吗？**
 
-扇贝翻译插件 0.1.9 支持 Zotero 10.x，暂不支持 Zotero 11。新版兼容情况请看[官方下载页](https://web.shanbay.com/bay-translate/zotero)。
+扇贝翻译插件 0.1.11 的[兼容版本说明](https://apiv3.shanbay.com/bay-translate/zotero/update.json)列出了 Zotero 10 和 11。如果你还在使用 0.1.9，请先[更新插件](docs/install.md)。
 
 **在 Zotero 里翻译论文需要申请 API Key 吗？**
 
