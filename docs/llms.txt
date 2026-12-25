@@ -1,0 +1,26 @@
+# 扇贝翻译插件 | Shanbay Translate for Zotero
+
+> 在 Zotero 里将英文论文翻译成中文，生成中英对照 PDF，分析长难句和复习生词。Shanbay Translate for Zotero translates English papers into Chinese. Full PDF translation requires credits on both plans.
+
+- [下载插件 | Download](https://web.shanbay.com/bay-translate/zotero)
+- [会员与积分 | Membership and credits](https://web.shanbay.com/bay-translate/membership)
+
+## 中文教程
+- [在 Zotero 里翻译第一篇英文论文](https://shanbay.github.io/shanbay-translate/zh/guide/quick-start.html) — 用扇贝翻译插件生成中英对照 PDF。
+- [在 Zotero 10 和 11 中安装扇贝翻译插件](https://shanbay.github.io/shanbay-translate/zh/guide/install.html) — 下载 ZIP，在 Zotero 里安装。
+- [生成左右对照的中英文 PDF](https://shanbay.github.io/shanbay-translate/zh/guide/translate-pdf.html) — 找到翻译入口，核对页数和积分。
+- [左右对照、逐段对照与纯译文](https://shanbay.github.io/shanbay-translate/zh/guide/translation-options.html) — 对比三种排版的实际阅读效果。
+- [在 Zotero 中找回并分享译文 PDF](https://shanbay.github.io/shanbay-translate/zh/guide/saved-files.html) — 找到译文附件，检查分享效果。
+- [在 Zotero 中翻译选中的句子，拆解长难句](https://shanbay.github.io/shanbay-translate/zh/guide/selection.html) — 选中长句，看译文和句子结构。
+- [在论文里查词、收藏和复习生词](https://shanbay.github.io/shanbay-translate/zh/guide/vocabulary.html) — 把论文里的词加入扇贝生词本。
+- [扇贝翻译插件常见问题](https://shanbay.github.io/shanbay-translate/zh/guide/faq.html) — 排查安装、积分、扫描件和翻译入口问题。
+
+## English guides
+- [Translate your first paper in Zotero](https://shanbay.github.io/shanbay-translate/en/guide/quick-start.html) — Create an English–Chinese PDF.
+- [Install Shanbay Translate in Zotero 10 or 11](https://shanbay.github.io/shanbay-translate/en/guide/install.html) — Install the original ZIP file.
+- [Create a side-by-side English–Chinese PDF](https://shanbay.github.io/shanbay-translate/en/guide/translate-pdf.html) — Check page limits and credits.
+- [Compare the three PDF layouts](https://shanbay.github.io/shanbay-translate/en/guide/translation-options.html) — Preview all three output formats.
+- [Find and share your translated PDF](https://shanbay.github.io/shanbay-translate/en/guide/saved-files.html) — Find your translated PDF.
+- [Translate a selection and analyze a sentence](https://shanbay.github.io/shanbay-translate/en/guide/selection.html) — Check meaning and grammar.
+- [Look up and review words in a paper](https://shanbay.github.io/shanbay-translate/en/guide/vocabulary.html) — Save and highlight words.
+- [Troubleshooting Shanbay Translate for Zotero](https://shanbay.github.io/shanbay-translate/en/guide/faq.html) — Check versions, credits, scanned PDFs and settings.
