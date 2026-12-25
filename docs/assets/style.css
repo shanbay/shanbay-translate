@@ -165,7 +165,7 @@ th,td{padding:10px 8px;font-size:14px}
 }
 @media(max-width:620px){
 .bar{gap:0}.brand{font-size:17px;gap:7px}.brand img{width:29px;height:29px}
-.actions{gap:15px}.locale{font-size:13px}.locale svg,#searchBtn span,kbd{display:none}
+.actions{gap:15px}.locale{font-size:13px}.locale svg,#searchBtn span,#searchBtn kbd{display:none}
 #searchBtn{padding:0;min-width:0;border:none;background:none;color:var(--ink)}
 #searchBtn svg{height:20px;width:20px}
 .tiles{grid-template-columns:1fr}.tile{padding:16px;gap:14px}.tile>svg{display:block}
@@ -181,3 +181,51 @@ footer .wrap{flex-direction:column;gap:10px;padding:22px 0}
 .samples svg{display:none}.toolstrip{padding:6px}.samples button{min-height:30px}
 }
 @media print{.top,.toc,.sectionlist,footer,#navMenu,.pager,.buttons,.expand{display:none}.wrap,.doc .wrap{width:100%}.doclayout,.hero{display:block}.article{padding:0}figure,table{break-inside:avoid}}
+
+.nav a[aria-current]{color:var(--teal);font-weight:650}
+.brand,.nav a,.locale{white-space:nowrap}
+#sampleGuide{display:flex;align-items:center;justify-content:center;gap:7px;font-size:14px;border-top:1px solid var(--edge);padding:9px 12px;color:var(--teal);font-weight:550}
+#sampleGuide:hover{background:var(--mint)}
+.paper{aspect-ratio:1.55;background:#faf9f6}
+.paper img{object-fit:contain;object-position:center}
+.paper:has(img[src*="pdf-demo"]){background:#f5f5f5}
+.paper:has(img[src*="bilingual-pdf"]){background:#fff}
+.grid-head>div{display:flex;align-items:center;gap:18px}
+.grid-area{padding:34px 0 38px}
+.grid-area+.grid-area{border-top:1px solid var(--edge)}
+.grid-area:last-child{padding-bottom:60px}
+.hero{padding-block:40px 44px}
+.group{margin:0 0 6px}
+.group summary{display:flex;align-items:center;justify-content:space-between;font-weight:630;font-size:14px;list-style:none;padding:9px 10px;gap:6px;border-radius:7px}
+.group summary::-webkit-details-marker{display:none}
+.group summary svg{color:#6c8f85}
+.group[open]{margin-bottom:12px}
+.group[open] summary svg{transform:rotate(90deg)}
+.group summary:hover{background:var(--mint)}
+.group a{line-height:1.45;padding-block:8px}
+#navMenu{padding-top:23px}
+.side-download{margin-top:13px;line-height:1.5}
+.crumb{flex-wrap:wrap;row-gap:2px}
+article kbd{display:inline-block;white-space:nowrap}
+article a{overflow-wrap:anywhere}
+@media(min-width:720px) and (max-width:810px){
+ .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.tile{flex-direction:column;align-items:flex-start;gap:10px;padding:15px}.tile .mark{min-width:37px;height:37px}
+}
+.spec a:hover{text-decoration:underline;text-underline-offset:3px}
+@media(min-width:1151px){.doclayout{grid-template-columns:224px minmax(0,1fr) 184px}}
+@media(min-width:961px) and (max-width:1160px){.bar{gap:24px}.nav{gap:18px}.actions{gap:14px}#searchBtn{min-width:144px}}
+@media(max-width:960px){.hero{grid-template-columns:.98fr 1.02fr}.buttons a{padding:10px 14px}.spec{letter-spacing:0}}
+@media(max-width:810px){.grid-area{padding:24px 0 28px}.hero{padding-block:30px 32px}.grid-area:last-child{padding-bottom:38px}.demo{margin-top:22px}}
+@media(max-width:500px){.grid-head>div{gap:10px}.grid-head h2{font-size:21px}.grid-head a{font-size:13px;gap:1px}.crumb{font-size:13px}.samples button{padding:4px 7px}.grid-head{gap:10px;flex-wrap:wrap}#sampleGuide{font-size:13px;padding-block:7px}.buttons{gap:10px}}
+@media(max-width:369px){.buttons a{padding:9px 10px;gap:5px}.brand{font-size:15px}.actions{gap:9px}.locale{font-size:12px}.intro h1,html[lang=en] .intro h1{font-size:31px}.samples button{padding:4px 5px}.spec span{margin:0 1px}footer nav{gap:12px}}
+@media print{.home #navMenu,#sampleGuide{display:none}}
+@media(min-width:811px) and (max-width:960px){
+ .wrap,.doc .wrap{width:calc(100% - 46px)}
+ .nav{display:flex;gap:15px;font-size:13px}.bar{gap:22px}
+ .brand{font-size:17px;gap:7px}.actions{gap:15px}
+ #searchBtn{padding:0;min-width:0;border:none;background:none;color:var(--ink)}
+ #searchBtn span,#searchBtn kbd{display:none}
+ .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .tile>svg{display:none}.tile{align-items:flex-start;gap:10px;padding:15px 12px}.tile .mark{height:34px;min-width:34px;border-radius:9px}.tile .mark svg{width:19px}
+ .tile h3{font-size:16px}.tile p{font-size:13px}
+}

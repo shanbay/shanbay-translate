@@ -9,7 +9,7 @@
     menuButton.setAttribute('aria-expanded', String(open))
   }
   menuButton.onclick = () => toggleMenu(!menu.classList.contains('open'))
-  menu.addEventListener('click', () => toggleMenu(false))
+  menu.addEventListener('click', e => { if (e.target.closest('a')) toggleMenu(false) })
   window.addEventListener('resize', () => { if (innerWidth > 810) toggleMenu(false) })
   const search = one('#search'), input = one('#query'), results = one('#results')
   const normalize = s => s.toLowerCase().replace(/[\s，。、·「」,?!？！-]/g, '')
@@ -19,16 +19,21 @@
       '保存位置':'新附件', '译文保存':'新附件', '译文在哪':'新附件', '翻译历史':'新附件',
       '怎么安装':'安装', '费用':'积分', '收费':'积分', '双语':'中英对照',
       '全文翻译':'翻译全文', '英译中':'英文', '下载插件':'安装', '长句':'长难句', 'api密钥':'apikey',
-      'pricing':'credits', 'price':'credits', 'files':'attachment', 'key':'apikey'
+      '区域翻译':'选区翻译','划词翻译':'划词','网页翻译':'网页','平板':'ipad','收藏':'生词本','单词高亮':'高亮','苹果浏览器':'safari','翻译网页':'整页翻译',
+      'highlighter':'highlights','tablet':'ipad','selection':'select','highlighting':'highlight','pricing':'credits', 'price':'credits', 'files':'attachment', 'key':'apikey'
     }
     const picks = []
     for (const guide of window.guideIndex) {
       let best
       for (const [id,title,body] of guide.sections) {
-        const text = normalize(title + body + guide.title + guide.short)
-        const score = keywords.reduce((n,w) => n + (normalize(title).includes(w) ? 4 : normalize(body).includes(w) ? 2 : 0), 0)
+        const text = normalize(title + body + guide.title + guide.short + guide.topic)
+        const score = keywords.reduce((n,w) => {
+          const head=normalize(title)
+          const match=head.includes(w) ? 7 : normalize(body).includes(w) ? 2 : 0
+          return n + match + (normalize(guide.short).includes(w) ? 4 : 0) + (aliases[w] && head.includes(aliases[w]) ? 4 : 0)
+        }, 0)
         if (keywords.every(w => text.includes(w) || (aliases[w] && text.includes(aliases[w]))) && (!best || best.score < score)) {
-          best = {slug:guide.slug, id, title, body, label:guide.short, score}
+          best = {slug:guide.slug, id, title, body, label:guide.topic + " · " + guide.short, score}
         }
       }
       if (best) picks.push(best)
@@ -39,7 +44,7 @@
       a.href = document.body.dataset.guide + item.slug + '.html' + (item.id ? '#' + item.id : '')
       a.textContent = item.title
       const preview=item.body.substring(0, en ? 96 : 49)
-      sub.textContent = (item.id ? item.label + ' · ' : '') + preview + (preview.length < item.body.length ? '…' : '')
+      sub.textContent = item.label + ' · ' + preview + (preview.length < item.body.length ? '…' : '')
       a.append(sub)
       a.onclick=()=>search.close()
       results.append(a)
@@ -72,7 +77,10 @@
     }
   }
   document.addEventListener('keydown', e => {
-    if(e.key==='Escape') toggleMenu(false)
+    if (e.key==='Escape' && !e.isComposing) {
+      if (search.open) { e.preventDefault(); search.close(); return }
+      toggleMenu(false)
+    }
     if((e.key.toLowerCase()==='k' && (e.metaKey || e.ctrlKey)) || (e.key==='/' && !e.metaKey && !e.ctrlKey)) {
       if(one('dialog[open]')) return
       e.preventDefault()
@@ -89,7 +97,9 @@
     const img=one('#sample')
     img.src=el.dataset.sample
     img.alt=el.dataset.alt
-    all('.demo a').forEach(a=>a.href=img.src)
+    all('.demo .zoom').forEach(a=>a.href=img.src)
+    one('#sampleGuide').href=el.dataset.link
+    one('#sampleGuide span').textContent=el.dataset.label
   })
   all('a.zoom').forEach(a=>a.onclick=e=>{
     if(e.metaKey || e.ctrlKey || !viewer.showModal) return

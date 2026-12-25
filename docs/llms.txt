@@ -1,11 +1,39 @@
-# 扇贝翻译插件 | Shanbay Translate for Zotero
+# 扇贝翻译插件 | Shanbay Translate
 
-> 在 Zotero 里将英文论文翻译成中文，生成中英对照 PDF，分析长难句和复习生词。Shanbay Translate for Zotero translates English papers into Chinese. Full PDF translation requires credits on both plans.
+> 在浏览器和 iPad Safari 中阅读英文网页，翻译整页、指定区域或选中的文字。在线翻译 PDF，或在 Zotero 中生成中英对照 PDF。Read English pages with Chinese translations on desktop or iPad. Translate English PDFs online or in Zotero.
 
-- [下载插件 | Download](https://web.shanbay.com/bay-translate/zotero)
-- [会员与积分 | Membership and credits](https://web.shanbay.com/bay-translate/membership)
+- [浏览器插件 | Browser extension](https://web.shanbay.com/bay-translate/download)
+- [iPad Safari | App Store](https://apps.apple.com/cn/app/id6802539928)
+- [在线 PDF | Online PDF reader](https://web.shanbay.com/bay-translate/pdf)
+- [Zotero 插件 | Zotero plugin](https://web.shanbay.com/bay-translate/zotero)
+- [会员与积分 | Plans and credits](https://web.shanbay.com/bay-translate/membership)
 
-## 中文教程
+## [中文使用指南](https://shanbay.github.io/shanbay-translate/)
+
+### 网页翻译
+
+- [安装扇贝翻译插件到 Chrome、Edge、Firefox 或 Mac 版 Safari](https://shanbay.github.io/shanbay-translate/zh/guide/browser-install.html) — 安装扩展，登录后试译一段英文。
+- [网页整页翻译、双语对照与恢复原文](https://shanbay.github.io/shanbay-translate/zh/guide/web-translation.html) — 对照英文读，或切换到纯中文。
+- [网页选区翻译，保留其他区域的原文](https://shanbay.github.io/shanbay-translate/zh/guide/region.html) — 指向一段或一组文字，点击翻译。
+- [在网页上查单词、翻译整句和分析长难句](https://shanbay.github.io/shanbay-translate/zh/guide/web-selection.html) — 选中英文看词义、译文和句子结构。
+- [把网页上查到的词同步到扇贝单词 App](https://shanbay.github.io/shanbay-translate/zh/guide/wordbook.html) — 电脑上查词，手机上接着复习。
+- [在英文网页上高亮在学单词，用中文原句练拼写](https://shanbay.github.io/shanbay-translate/zh/guide/highlights.html) — 读外刊认单词，读中文练拼写。
+- [用智能大纲定位英文长文里的关键段落](https://shanbay.github.io/shanbay-translate/zh/guide/outline.html) — 先看文章结构，再跳到原文精读。
+
+### iPad Safari
+
+- [在 iPad 的 Safari 浏览器中安装扇贝翻译插件](https://shanbay.github.io/shanbay-translate/zh/guide/ipad-install.html) — 安装插件，按网站开启访问权限
+- [在 iPad Safari 里翻译英文网页，逐段对照中英文](https://shanbay.github.io/shanbay-translate/zh/guide/ipad-web.html) — 整页翻译、双语对照和切回原文
+- [在 iPad Safari 读外刊，把生词存到扇贝单词里复习](https://shanbay.github.io/shanbay-translate/zh/guide/ipad-vocabulary.html) — 在网页查词，回到手机复习生词
+
+### 在线 PDF
+
+- [在浏览器里翻译英文 PDF](https://shanbay.github.io/shanbay-translate/zh/guide/pdf-online.html) — 上传本地文件，或导入在线 PDF
+- [在线阅读并导出中英对照 PDF](https://shanbay.github.io/shanbay-translate/zh/guide/pdf-export.html) — 选择阅读视图，下载中英对照文件
+- [网页版 PDF 的文件要求、积分与常见问题](https://shanbay.github.io/shanbay-translate/zh/guide/pdf-help.html) — 检查页数、积分和导出进度
+
+### Zotero
+
 - [在 Zotero 里翻译第一篇英文论文](https://shanbay.github.io/shanbay-translate/zh/guide/quick-start.html) — 用扇贝翻译插件生成中英对照 PDF。
 - [在 Zotero 10 和 11 中安装扇贝翻译插件](https://shanbay.github.io/shanbay-translate/zh/guide/install.html) — 下载 ZIP，在 Zotero 里安装。
 - [生成左右对照的中英文 PDF](https://shanbay.github.io/shanbay-translate/zh/guide/translate-pdf.html) — 找到翻译入口，核对页数和积分。
@@ -15,7 +43,32 @@
 - [在论文里查词、收藏和复习生词](https://shanbay.github.io/shanbay-translate/zh/guide/vocabulary.html) — 把论文里的词加入扇贝生词本。
 - [扇贝翻译插件常见问题](https://shanbay.github.io/shanbay-translate/zh/guide/faq.html) — 排查安装、积分、扫描件和翻译入口问题。
 
-## English guides
+## [English guides](https://shanbay.github.io/shanbay-translate/en/)
+
+### Web translation
+
+- [Install Shanbay Translate in Chrome, Edge, Firefox or Safari on Mac](https://shanbay.github.io/shanbay-translate/en/guide/browser-install.html) — Install, sign in and try a translation.
+- [Translate a web page into Chinese and restore the original](https://shanbay.github.io/shanbay-translate/en/guide/web-translation.html) — Read both languages or Chinese only.
+- [Translate one block of a web page](https://shanbay.github.io/shanbay-translate/en/guide/region.html) — Point to a block and translate it.
+- [Look up words and unpack complex English sentences](https://shanbay.github.io/shanbay-translate/en/guide/web-selection.html) — Look up a word or unpack a sentence.
+- [Review words from the web in the Shanbay vocabulary app](https://shanbay.github.io/shanbay-translate/en/guide/wordbook.html) — Save on desktop, review on mobile.
+- [Highlight words on English pages and practise spelling in context](https://shanbay.github.io/shanbay-translate/en/guide/highlights.html) — Spot words in articles and practise spelling.
+- [Jump to key passages in an English article with Smart Outline](https://shanbay.github.io/shanbay-translate/en/guide/outline.html) — Scan the outline and jump to the text.
+
+### iPad Safari
+
+- [Install Shanbay Translate in Safari on iPad](https://shanbay.github.io/shanbay-translate/en/guide/ipad-install.html) — Install and allow access by site
+- [Read English and Chinese together in Safari on iPad](https://shanbay.github.io/shanbay-translate/en/guide/ipad-web.html) — Translate a page and switch back
+- [Save English words in Safari on iPad and review them in Shanbay](https://shanbay.github.io/shanbay-translate/en/guide/ipad-vocabulary.html) — Look up, save and review a word
+
+### Online PDF
+
+- [Translate an English PDF into Chinese in your browser](https://shanbay.github.io/shanbay-translate/en/guide/pdf-online.html) — Upload a file or import a PDF online
+- [Read online and download a bilingual PDF](https://shanbay.github.io/shanbay-translate/en/guide/pdf-export.html) — Choose a layout and save a PDF
+- [PDF file limits, translation credits and troubleshooting](https://shanbay.github.io/shanbay-translate/en/guide/pdf-help.html) — Check page limits and fix errors
+
+### Zotero
+
 - [Translate your first paper in Zotero](https://shanbay.github.io/shanbay-translate/en/guide/quick-start.html) — Create an English–Chinese PDF.
 - [Install Shanbay Translate in Zotero 10 or 11](https://shanbay.github.io/shanbay-translate/en/guide/install.html) — Install the original ZIP file.
 - [Create a side-by-side English–Chinese PDF](https://shanbay.github.io/shanbay-translate/en/guide/translate-pdf.html) — Check page limits and credits.
