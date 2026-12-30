@@ -1,0 +1,164 @@
+name: Publish Zotero Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: '指定版本号（如 0.1.14）；留空则自动发布 update.json 中的最新版本'
+        required: false
+        default: ''
+        type: string
+      release_notes:
+        description: '可选：本次发版说明（留空则使用默认模板）'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      UPDATE_JSON_URL: https://apiv3.shanbay.com/bay-translate/zotero/update.json
+      ADDON_ID: bay-translate@shanbay.com
+      INPUT_VERSION: ${{ inputs.version }}
+      INPUT_NOTES: ${{ inputs.release_notes }}
+      GH_TOKEN: ${{ github.token }}
+
+    steps:
+      - name: Fetch update.json, download & verify .xpi
+        id: fetch
+        run: |
+          node <<'NODE'
+          const crypto = require('node:crypto');
+          const fs = require('node:fs');
+          const { execFileSync } = require('node:child_process');
+
+          const updateUrl = process.env.UPDATE_JSON_URL;
+          const addonId = process.env.ADDON_ID;
+          const requestedVersion = (process.env.INPUT_VERSION || '').trim().replace(/^v/, '');
+
+          function compareSemver(a, b) {
+            const pa = a.split('.').map(n => parseInt(n, 10) || 0);
+            const pb = b.split('.').map(n => parseInt(n, 10) || 0);
+            for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+              const diff = (pa[i] || 0) - (pb[i] || 0);
+              if (diff !== 0) return diff;
+            }
+            return 0;
+          }
+
+          (async () => {
+            const res = await fetch(updateUrl);
+            if (!res.ok) throw new Error(`Failed to fetch ${updateUrl}: HTTP ${res.status}`);
+            const data = await res.json();
+
+            const updates = data?.addons?.[addonId]?.updates;
+            if (!Array.isArray(updates) || updates.length === 0) {
+              throw new Error(`No updates found for ${addonId} in ${updateUrl}`);
+            }
+
+            let entry;
+            if (requestedVersion) {
+              entry = updates.find(u => u.version === requestedVersion);
+              if (!entry) {
+                throw new Error(`Version ${requestedVersion} not found in update.json (available: ${updates.map(u => u.version).join(', ')})`);
+              }
+            } else {
+              entry = [...updates].sort((a, b) => compareSemver(b.version, a.version))[0];
+            }
+
+            const { version, update_link: downloadUrl, update_hash: expectedHash } = entry;
+            if (!version || !downloadUrl) {
+              throw new Error(`Invalid update entry: ${JSON.stringify(entry)}`);
+            }
+
+            console.log(`Selected version: ${version}`);
+            console.log(`Downloading: ${downloadUrl}`);
+            const pkgRes = await fetch(downloadUrl);
+            if (!pkgRes.ok) throw new Error(`Failed to download ${downloadUrl}: HTTP ${pkgRes.status}`);
+            const buf = Buffer.from(await pkgRes.arrayBuffer());
+
+            const actualSha256 = crypto.createHash('sha256').update(buf).digest('hex');
+            if (expectedHash) {
+              const [alg, hex] = expectedHash.split(':');
+              if (alg.toLowerCase() !== 'sha256') {
+                throw new Error(`Unsupported hash algorithm in update_hash: ${expectedHash}`);
+              }
+              if (actualSha256 !== hex.toLowerCase()) {
+                throw new Error(`SHA-256 mismatch! expected=${hex}, actual=${actualSha256}`);
+              }
+              console.log(`SHA-256 verified: ${actualSha256}`);
+            }
+
+            const xpiName = `bay-translate-zotero-${version}.xpi`;
+            fs.writeFileSync(xpiName, buf);
+
+            // Verify manifest.json inside the .xpi
+            const manifestRaw = execFileSync('unzip', ['-p', xpiName, 'manifest.json'], { encoding: 'utf8' });
+            const manifest = JSON.parse(manifestRaw);
+            if (manifest.version !== version) {
+              throw new Error(`manifest.json version (${manifest.version}) != update.json version (${version})`);
+            }
+            const manifestId = manifest?.applications?.zotero?.id;
+            if (manifestId !== addonId) {
+              throw new Error(`manifest.json addon id (${manifestId}) != expected (${addonId})`);
+            }
+
+            const zoteroApp = entry.applications?.zotero || manifest.applications?.zotero || {};
+            const minVer = zoteroApp.strict_min_version || '';
+            const maxVer = zoteroApp.strict_max_version || '';
+
+            const out = process.env.GITHUB_OUTPUT;
+            fs.appendFileSync(out, `version=${version}\n`);
+            fs.appendFileSync(out, `tag=v${version}\n`);
+            fs.appendFileSync(out, `xpi=${xpiName}\n`);
+            fs.appendFileSync(out, `sha256=${actualSha256}\n`);
+            fs.appendFileSync(out, `compat=${minVer}${maxVer ? ` – ${maxVer}` : ''}\n`);
+          })().catch(err => {
+            console.error(err);
+            process.exit(1);
+          });
+          NODE
+
+      - name: Check release does not already exist
+        env:
+          TAG: ${{ steps.fetch.outputs.tag }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Error: Release $TAG already exists. Bump version instead of replacing an existing release asset (replacing triggers zoteroplugins.org integrity warning)."
+            exit 1
+          fi
+
+      - name: Create GitHub Release
+        env:
+          TAG: ${{ steps.fetch.outputs.tag }}
+          VERSION: ${{ steps.fetch.outputs.version }}
+          XPI: ${{ steps.fetch.outputs.xpi }}
+          SHA256: ${{ steps.fetch.outputs.sha256 }}
+          COMPAT: ${{ steps.fetch.outputs.compat }}
+        run: |
+          if [ -n "$INPUT_NOTES" ]; then
+            NOTES="$INPUT_NOTES"
+          else
+            NOTES="$(printf '## 扇贝翻译 Zotero 插件 v%s\n\n- 兼容 Zotero 版本：%s\n- 安装包：`%s`\n- SHA-256：`%s`\n' "$VERSION" "${COMPAT:-10.0 – 11.*}" "$XPI" "$SHA256")"
+          fi
+          gh release create "$TAG" "$XPI" \
+            --title "v$VERSION" \
+            --notes "$NOTES"
+
+      - name: Write summary
+        env:
+          TAG: ${{ steps.fetch.outputs.tag }}
+          XPI: ${{ steps.fetch.outputs.xpi }}
+          SHA256: ${{ steps.fetch.outputs.sha256 }}
+        run: |
+          {
+            echo "### Published $TAG"
+            echo "- Asset: \`$XPI\`"
+            echo "- SHA-256: \`$SHA256\`"
+            echo "- Release: https://github.com/${GITHUB_REPOSITORY}/releases/tag/${TAG}"
+            echo "- Zotero Plugins Atlas: https://zoteroplugins.org/p/shanbay-translate"
+          } >> "$GITHUB_STEP_SUMMARY"
