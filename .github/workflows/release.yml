@@ -131,7 +131,7 @@ jobs:
         env:
           TAG: ${{ steps.fetch.outputs.tag }}
         run: |
-          if gh release view "$TAG" >/dev/null 2>&1; then
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo "Error: Release $TAG already exists. Bump version instead of replacing an existing release asset (replacing triggers zoteroplugins.org integrity warning)."
             exit 1
           fi
@@ -150,6 +150,7 @@ jobs:
             NOTES="$(printf '## 扇贝翻译 Zotero 插件 v%s\n\n- 兼容 Zotero 版本：%s\n- 安装包：`%s`\n- SHA-256：`%s`\n' "$VERSION" "${COMPAT:-10.0 – 11.*}" "$XPI" "$SHA256")"
           fi
           gh release create "$TAG" "$XPI" \
+            --repo "$GITHUB_REPOSITORY" \
             --title "v$VERSION" \
             --notes "$NOTES"
 
