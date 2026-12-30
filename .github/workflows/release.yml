@@ -1,6 +1,9 @@
 name: Publish Zotero Release
 
 on:
+  schedule:
+    # Every 6 hours (UTC 00:17, 06:17, 12:17, 18:17 -> UTC+8 08:17, 14:17, 20:17, 02:17)
+    - cron: '17 */6 * * *'
   push:
     tags:
       - 'v*.*.*'
@@ -29,20 +32,22 @@ jobs:
       INPUT_VERSION: ${{ inputs.version }}
       TAG_VERSION: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
       INPUT_NOTES: ${{ inputs.release_notes }}
+      EVENT_NAME: ${{ github.event_name }}
       GH_TOKEN: ${{ github.token }}
 
     steps:
-      - name: Fetch update.json, download & verify .xpi
-        id: fetch
+      - name: Check update.json for new version
+        id: check
         run: |
           node <<'NODE'
-          const crypto = require('node:crypto');
           const fs = require('node:fs');
-          const { execFileSync } = require('node:child_process');
+          const { spawnSync } = require('node:child_process');
 
           const updateUrl = process.env.UPDATE_JSON_URL;
           const addonId = process.env.ADDON_ID;
           const requestedVersion = (process.env.INPUT_VERSION || process.env.TAG_VERSION || '').trim().replace(/^v/, '');
+          const eventName = process.env.EVENT_NAME;
+          const repo = process.env.GITHUB_REPOSITORY;
 
           function compareSemver(a, b) {
             const pa = a.split('.').map(n => parseInt(n, 10) || 0);
@@ -79,8 +84,55 @@ jobs:
               throw new Error(`Invalid update entry: ${JSON.stringify(entry)}`);
             }
 
-            console.log(`Selected version: ${version}`);
-            console.log(`Downloading: ${downloadUrl}`);
+            const tag = `v${version}`;
+            const exists = spawnSync('gh', ['release', 'view', tag, '--repo', repo], { stdio: 'ignore' }).status === 0;
+            const out = process.env.GITHUB_OUTPUT;
+
+            if (exists) {
+              if (eventName === 'schedule') {
+                console.log(`Release ${tag} already exists; nothing to publish.`);
+                fs.appendFileSync(out, 'skip=true\n');
+                return;
+              }
+              throw new Error(`Release ${tag} already exists. Bump version instead of replacing an existing release asset (replacing triggers zoteroplugins.org integrity warning).`);
+            }
+
+            const zoteroApp = entry.applications?.zotero || {};
+            const minVer = zoteroApp.strict_min_version || '';
+            const maxVer = zoteroApp.strict_max_version || '';
+
+            fs.appendFileSync(out, 'skip=false\n');
+            fs.appendFileSync(out, `version=${version}\n`);
+            fs.appendFileSync(out, `tag=${tag}\n`);
+            fs.appendFileSync(out, `download_url=${downloadUrl}\n`);
+            fs.appendFileSync(out, `expected_hash=${expectedHash || ''}\n`);
+            fs.appendFileSync(out, `compat=${minVer}${maxVer ? ` – ${maxVer}` : ''}\n`);
+          })().catch(err => {
+            console.error(err);
+            process.exit(1);
+          });
+          NODE
+
+      - name: Download & verify .xpi
+        id: download
+        if: steps.check.outputs.skip != 'true'
+        env:
+          VERSION: ${{ steps.check.outputs.version }}
+          DOWNLOAD_URL: ${{ steps.check.outputs.download_url }}
+          EXPECTED_HASH: ${{ steps.check.outputs.expected_hash }}
+        run: |
+          node <<'NODE'
+          const crypto = require('node:crypto');
+          const fs = require('node:fs');
+          const { execFileSync } = require('node:child_process');
+
+          const version = process.env.VERSION;
+          const downloadUrl = process.env.DOWNLOAD_URL;
+          const expectedHash = process.env.EXPECTED_HASH;
+          const addonId = process.env.ADDON_ID;
+
+          (async () => {
+            console.log(`Downloading v${version}: ${downloadUrl}`);
             const pkgRes = await fetch(downloadUrl);
             if (!pkgRes.ok) throw new Error(`Failed to download ${downloadUrl}: HTTP ${pkgRes.status}`);
             const buf = Buffer.from(await pkgRes.arrayBuffer());
@@ -100,7 +152,6 @@ jobs:
             const xpiName = `bay-translate-zotero-${version}.xpi`;
             fs.writeFileSync(xpiName, buf);
 
-            // Verify manifest.json inside the .xpi
             const manifestRaw = execFileSync('unzip', ['-p', xpiName, 'manifest.json'], { encoding: 'utf8' });
             const manifest = JSON.parse(manifestRaw);
             if (manifest.version !== version) {
@@ -111,38 +162,23 @@ jobs:
               throw new Error(`manifest.json addon id (${manifestId}) != expected (${addonId})`);
             }
 
-            const zoteroApp = entry.applications?.zotero || manifest.applications?.zotero || {};
-            const minVer = zoteroApp.strict_min_version || '';
-            const maxVer = zoteroApp.strict_max_version || '';
-
             const out = process.env.GITHUB_OUTPUT;
-            fs.appendFileSync(out, `version=${version}\n`);
-            fs.appendFileSync(out, `tag=v${version}\n`);
             fs.appendFileSync(out, `xpi=${xpiName}\n`);
             fs.appendFileSync(out, `sha256=${actualSha256}\n`);
-            fs.appendFileSync(out, `compat=${minVer}${maxVer ? ` – ${maxVer}` : ''}\n`);
           })().catch(err => {
             console.error(err);
             process.exit(1);
           });
           NODE
 
-      - name: Check release does not already exist
-        env:
-          TAG: ${{ steps.fetch.outputs.tag }}
-        run: |
-          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo "Error: Release $TAG already exists. Bump version instead of replacing an existing release asset (replacing triggers zoteroplugins.org integrity warning)."
-            exit 1
-          fi
-
       - name: Create GitHub Release
+        if: steps.check.outputs.skip != 'true'
         env:
-          TAG: ${{ steps.fetch.outputs.tag }}
-          VERSION: ${{ steps.fetch.outputs.version }}
-          XPI: ${{ steps.fetch.outputs.xpi }}
-          SHA256: ${{ steps.fetch.outputs.sha256 }}
-          COMPAT: ${{ steps.fetch.outputs.compat }}
+          TAG: ${{ steps.check.outputs.tag }}
+          VERSION: ${{ steps.check.outputs.version }}
+          XPI: ${{ steps.download.outputs.xpi }}
+          SHA256: ${{ steps.download.outputs.sha256 }}
+          COMPAT: ${{ steps.check.outputs.compat }}
         run: |
           if [ -n "$INPUT_NOTES" ]; then
             NOTES="$INPUT_NOTES"
@@ -155,10 +191,11 @@ jobs:
             --notes "$NOTES"
 
       - name: Write summary
+        if: steps.check.outputs.skip != 'true'
         env:
-          TAG: ${{ steps.fetch.outputs.tag }}
-          XPI: ${{ steps.fetch.outputs.xpi }}
-          SHA256: ${{ steps.fetch.outputs.sha256 }}
+          TAG: ${{ steps.check.outputs.tag }}
+          XPI: ${{ steps.download.outputs.xpi }}
+          SHA256: ${{ steps.download.outputs.sha256 }}
         run: |
           {
             echo "### Published $TAG"
