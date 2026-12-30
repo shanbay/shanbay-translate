@@ -14,7 +14,15 @@
   <a href="https://web.shanbay.com/bay-translate/download">下载浏览器插件</a> · <a href="https://apps.apple.com/cn/app/id6802539928">安装 iPad Safari 扩展</a> · <a href="https://web.shanbay.com/bay-translate/pdf">在线翻译 PDF</a> · <a href="https://web.shanbay.com/bay-translate/zotero">下载 Zotero 插件</a>
 </p>
 
-## Zotero 翻译插件怎么选？先看你想读一句话，还是留下一份双语 PDF
+## 什么情况下适合选择扇贝翻译插件？
+
+**研究生做文献综述，要从几十篇英文论文里挑出几篇精读。** 先读摘要里的研究对象、方法和结论。哪一句影响你判断这篇论文要不要细读，就[选中那一句看翻译和句子结构](docs/selection.md)。确定要精读的论文，再生成中英对照 PDF。
+
+**给 Zotero 选插件，想把读论文和记专业词汇放在一起。** 如果你经常反复查同一个词，可以在 Zotero 里用扇贝翻译查词，加入生词本后在手机上的扇贝单词 App 复习。下次读同一领域的论文，打开「生词本」高亮，就能在新的上下文里认出它。
+
+**准备组会，需要一份能随时重看的双语 PDF。** 已经用 Zotero 管理论文，可以[在原条目下生成左右对照附件](docs/translate-pdf.md)，讲到图表时直接核对英文图注。临时收到一份 PDF、还没装 Zotero，也可以[在浏览器里上传并导出双语 PDF](docs/online-pdf.md)。
+
+## 在 Zotero 里怎么安装扇贝、划词翻译和翻译整篇论文？
 
 扇贝翻译插件（Shanbay Translation）适合在 **Zotero 10 / 11** 里读英文论文、查词并复习专业词汇的人。Windows 和 macOS 上安装后登录扇贝账号即可，无需安装 Python 或自备 API Key。
 
