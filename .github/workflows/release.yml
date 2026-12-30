@@ -1,6 +1,9 @@
 name: Publish Zotero Release
 
 on:
+  push:
+    tags:
+      - 'v*.*.*'
   workflow_dispatch:
     inputs:
       version:
@@ -24,6 +27,7 @@ jobs:
       UPDATE_JSON_URL: https://apiv3.shanbay.com/bay-translate/zotero/update.json
       ADDON_ID: bay-translate@shanbay.com
       INPUT_VERSION: ${{ inputs.version }}
+      TAG_VERSION: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
       INPUT_NOTES: ${{ inputs.release_notes }}
       GH_TOKEN: ${{ github.token }}
 
@@ -38,7 +42,7 @@ jobs:
 
           const updateUrl = process.env.UPDATE_JSON_URL;
           const addonId = process.env.ADDON_ID;
-          const requestedVersion = (process.env.INPUT_VERSION || '').trim().replace(/^v/, '');
+          const requestedVersion = (process.env.INPUT_VERSION || process.env.TAG_VERSION || '').trim().replace(/^v/, '');
 
           function compareSemver(a, b) {
             const pa = a.split('.').map(n => parseInt(n, 10) || 0);
