@@ -46,6 +46,13 @@ jobs:
         run: |
           node <<'NODE'
           const fs = require('node:fs');
+          const net = require('node:net');
+
+          // Node's default Happy Eyeballs attempt timeout (250ms) is too tight for
+          // cross-border connections (GitHub US runner -> Aliyun China ALB with multiple A records).
+          if (typeof net.setDefaultAutoSelectFamilyAttemptTimeout === 'function') {
+            net.setDefaultAutoSelectFamilyAttemptTimeout(3000);
+          }
 
           const updateUrl = process.env.UPDATE_JSON_URL;
           const addonId = process.env.ADDON_ID;
@@ -69,6 +76,10 @@ jobs:
             if (cause) {
               const detail = [cause.code, cause.message].filter(Boolean).join(': ');
               if (detail) parts.push(`cause=${detail}`);
+              if (Array.isArray(cause.errors) && cause.errors.length > 0) {
+                const sub = cause.errors.map(e => [e?.code, e?.message].filter(Boolean).join(': ')).filter(Boolean);
+                if (sub.length > 0) parts.push(`errors=[${sub.join('; ')}]`);
+              }
             }
             return parts.join(' | ');
           }
@@ -222,7 +233,12 @@ jobs:
           node <<'NODE'
           const crypto = require('node:crypto');
           const fs = require('node:fs');
+          const net = require('node:net');
           const { execFileSync } = require('node:child_process');
+
+          if (typeof net.setDefaultAutoSelectFamilyAttemptTimeout === 'function') {
+            net.setDefaultAutoSelectFamilyAttemptTimeout(3000);
+          }
 
           const version = process.env.VERSION;
           const downloadUrl = process.env.DOWNLOAD_URL;
@@ -242,6 +258,10 @@ jobs:
             if (cause) {
               const detail = [cause.code, cause.message].filter(Boolean).join(': ');
               if (detail) parts.push(`cause=${detail}`);
+              if (Array.isArray(cause.errors) && cause.errors.length > 0) {
+                const sub = cause.errors.map(e => [e?.code, e?.message].filter(Boolean).join(': ')).filter(Boolean);
+                if (sub.length > 0) parts.push(`errors=[${sub.join('; ')}]`);
+              }
             }
             return parts.join(' | ');
           }
