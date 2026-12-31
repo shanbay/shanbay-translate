@@ -23,9 +23,14 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: publish-zotero-release
+  cancel-in-progress: false
+
 jobs:
   publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     env:
       UPDATE_JSON_URL: https://apiv3.shanbay.com/bay-translate/zotero/update.json
       ADDON_ID: bay-translate@shanbay.com
@@ -41,13 +46,100 @@ jobs:
         run: |
           node <<'NODE'
           const fs = require('node:fs');
-          const { spawnSync } = require('node:child_process');
+          const net = require('node:net');
+
+          // Node's default Happy Eyeballs attempt timeout (250ms) is too tight for
+          // cross-border connections (GitHub US runner -> Aliyun China ALB with multiple A records).
+          if (typeof net.setDefaultAutoSelectFamilyAttemptTimeout === 'function') {
+            net.setDefaultAutoSelectFamilyAttemptTimeout(3000);
+          }
 
           const updateUrl = process.env.UPDATE_JSON_URL;
           const addonId = process.env.ADDON_ID;
           const requestedVersion = (process.env.INPUT_VERSION || process.env.TAG_VERSION || '').trim().replace(/^v/, '');
           const eventName = process.env.EVENT_NAME;
           const repo = process.env.GITHUB_REPOSITORY;
+          const ghToken = process.env.GH_TOKEN;
+          const ghApiUrl = (process.env.GITHUB_API_URL || 'https://api.github.com').replace(/\/$/, '');
+          const baseDelayMs = Number(process.env.RETRY_BASE_DELAY_MS || 2000);
+          const USER_AGENT = 'shanbay-translate-release-sync/1.0 (+https://github.com/shanbay/shanbay-translate)';
+
+          const RETRYABLE_STATUSES = new Set([408, 425, 429, 500, 502, 503, 504]);
+
+          function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+          }
+
+          function formatError(err) {
+            const parts = [err?.message || String(err)];
+            const cause = err?.cause;
+            if (cause) {
+              const detail = [cause.code, cause.message].filter(Boolean).join(': ');
+              if (detail) parts.push(`cause=${detail}`);
+              if (Array.isArray(cause.errors) && cause.errors.length > 0) {
+                const sub = cause.errors.map(e => [e?.code, e?.message].filter(Boolean).join(': ')).filter(Boolean);
+                if (sub.length > 0) parts.push(`errors=[${sub.join('; ')}]`);
+              }
+            }
+            return parts.join(' | ');
+          }
+
+          async function fetchWithRetry(url, {
+            headers = {},
+            timeoutMs = 15000,
+            maxAttempts = 5,
+            acceptStatuses = null,
+            parseBody = null,
+          } = {}) {
+            let lastErr;
+            for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+              try {
+                const res = await fetch(url, {
+                  headers: { 'User-Agent': USER_AGENT, ...headers },
+                  signal: AbortSignal.timeout(timeoutMs),
+                });
+
+                const accepted = acceptStatuses ? acceptStatuses.includes(res.status) : res.ok;
+                if (!accepted) {
+                  const snippet = (await res.text().catch(() => '')).slice(0, 200).replace(/\s+/g, ' ').trim();
+                  const err = new Error(`HTTP ${res.status} from ${url}${snippet ? `: ${snippet}` : ''}`);
+                  err.retryable = RETRYABLE_STATUSES.has(res.status);
+                  throw err;
+                }
+
+                if (parseBody) {
+                  return { status: res.status, data: await parseBody(res) };
+                }
+                return { status: res.status, res };
+              } catch (err) {
+                lastErr = err;
+                const retryable = err.retryable !== false;
+                console.warn(`[attempt ${attempt}/${maxAttempts}] ${url} failed: ${formatError(err)}`);
+                if (!retryable || attempt === maxAttempts) break;
+                const delay = baseDelayMs * (2 ** (attempt - 1));
+                console.warn(`Retrying in ${delay}ms...`);
+                await sleep(delay);
+              }
+            }
+            throw new Error(`Failed after ${maxAttempts} attempts for ${url}: ${formatError(lastErr)}`);
+          }
+
+          async function releaseExists(tag) {
+            const url = `${ghApiUrl}/repos/${repo}/releases/tags/${encodeURIComponent(tag)}`;
+            const headers = {
+              Accept: 'application/vnd.github+json',
+              'X-GitHub-Api-Version': '2022-11-28',
+            };
+            if (ghToken) headers.Authorization = `Bearer ${ghToken}`;
+
+            const { status } = await fetchWithRetry(url, {
+              headers,
+              acceptStatuses: [200, 404],
+              timeoutMs: 15000,
+              maxAttempts: 5,
+            });
+            return status === 200;
+          }
 
           function compareSemver(a, b) {
             const pa = a.split('.').map(n => parseInt(n, 10) || 0);
@@ -60,9 +152,20 @@ jobs:
           }
 
           (async () => {
-            const res = await fetch(updateUrl);
-            if (!res.ok) throw new Error(`Failed to fetch ${updateUrl}: HTTP ${res.status}`);
-            const data = await res.json();
+            const { data } = await fetchWithRetry(updateUrl, {
+              headers: { Accept: 'application/json' },
+              timeoutMs: 15000,
+              maxAttempts: 5,
+              parseBody: async res => {
+                const text = await res.text();
+                try {
+                  return JSON.parse(text);
+                } catch (e) {
+                  const snippet = text.slice(0, 200).replace(/\s+/g, ' ').trim();
+                  throw new Error(`Invalid JSON (${e.message}): ${snippet}`);
+                }
+              },
+            });
 
             const updates = data?.addons?.[addonId]?.updates;
             if (!Array.isArray(updates) || updates.length === 0) {
@@ -85,19 +188,25 @@ jobs:
             }
 
             const tag = `v${version}`;
-            const exists = spawnSync('gh', ['release', 'view', tag, '--repo', repo], { stdio: 'ignore' }).status === 0;
+            const exists = await releaseExists(tag);
             const out = process.env.GITHUB_OUTPUT;
 
             if (exists) {
-              if (eventName === 'schedule') {
+              if (eventName === 'schedule' || (eventName === 'workflow_dispatch' && !requestedVersion)) {
                 console.log(`Release ${tag} already exists; nothing to publish.`);
                 fs.appendFileSync(out, 'skip=true\n');
+                if (process.env.GITHUB_STEP_SUMMARY) {
+                  fs.appendFileSync(
+                    process.env.GITHUB_STEP_SUMMARY,
+                    `### Up to date: ${tag}\n- Latest version in \`update.json\` (\`${tag}\`) is already published.\n`
+                  );
+                }
                 return;
               }
               throw new Error(`Release ${tag} already exists. Bump version instead of replacing an existing release asset (replacing triggers zoteroplugins.org integrity warning).`);
             }
 
-            const zoteroApp = entry.applications?.zotero || {};
+            const zoteroApp = entry.applications?.zotero || entry.browser_specific_settings?.zotero || {};
             const minVer = zoteroApp.strict_min_version || '';
             const maxVer = zoteroApp.strict_max_version || '';
 
@@ -124,18 +233,69 @@ jobs:
           node <<'NODE'
           const crypto = require('node:crypto');
           const fs = require('node:fs');
+          const net = require('node:net');
           const { execFileSync } = require('node:child_process');
+
+          if (typeof net.setDefaultAutoSelectFamilyAttemptTimeout === 'function') {
+            net.setDefaultAutoSelectFamilyAttemptTimeout(3000);
+          }
 
           const version = process.env.VERSION;
           const downloadUrl = process.env.DOWNLOAD_URL;
           const expectedHash = process.env.EXPECTED_HASH;
           const addonId = process.env.ADDON_ID;
+          const baseDelayMs = Number(process.env.RETRY_BASE_DELAY_MS || 2000);
+          const USER_AGENT = 'shanbay-translate-release-sync/1.0 (+https://github.com/shanbay/shanbay-translate)';
+          const RETRYABLE_STATUSES = new Set([408, 425, 429, 500, 502, 503, 504]);
+
+          function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+          }
+
+          function formatError(err) {
+            const parts = [err?.message || String(err)];
+            const cause = err?.cause;
+            if (cause) {
+              const detail = [cause.code, cause.message].filter(Boolean).join(': ');
+              if (detail) parts.push(`cause=${detail}`);
+              if (Array.isArray(cause.errors) && cause.errors.length > 0) {
+                const sub = cause.errors.map(e => [e?.code, e?.message].filter(Boolean).join(': ')).filter(Boolean);
+                if (sub.length > 0) parts.push(`errors=[${sub.join('; ')}]`);
+              }
+            }
+            return parts.join(' | ');
+          }
+
+          async function downloadBufferWithRetry(url, maxAttempts = 5) {
+            let lastErr;
+            for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+              try {
+                const res = await fetch(url, {
+                  headers: { 'User-Agent': USER_AGENT },
+                  signal: AbortSignal.timeout(60000),
+                });
+                if (!res.ok) {
+                  const err = new Error(`HTTP ${res.status} from ${url}`);
+                  err.retryable = RETRYABLE_STATUSES.has(res.status);
+                  throw err;
+                }
+                return Buffer.from(await res.arrayBuffer());
+              } catch (err) {
+                lastErr = err;
+                const retryable = err.retryable !== false;
+                console.warn(`[attempt ${attempt}/${maxAttempts}] download ${url} failed: ${formatError(err)}`);
+                if (!retryable || attempt === maxAttempts) break;
+                const delay = baseDelayMs * (2 ** (attempt - 1));
+                console.warn(`Retrying in ${delay}ms...`);
+                await sleep(delay);
+              }
+            }
+            throw new Error(`Failed to download ${url} after ${maxAttempts} attempts: ${formatError(lastErr)}`);
+          }
 
           (async () => {
             console.log(`Downloading v${version}: ${downloadUrl}`);
-            const pkgRes = await fetch(downloadUrl);
-            if (!pkgRes.ok) throw new Error(`Failed to download ${downloadUrl}: HTTP ${pkgRes.status}`);
-            const buf = Buffer.from(await pkgRes.arrayBuffer());
+            const buf = await downloadBufferWithRetry(downloadUrl);
 
             const actualSha256 = crypto.createHash('sha256').update(buf).digest('hex');
             if (expectedHash) {
@@ -157,7 +317,8 @@ jobs:
             if (manifest.version !== version) {
               throw new Error(`manifest.json version (${manifest.version}) != update.json version (${version})`);
             }
-            const manifestId = manifest?.applications?.zotero?.id;
+            const zoteroApp = manifest?.applications?.zotero || manifest?.browser_specific_settings?.zotero || {};
+            const manifestId = zoteroApp.id;
             if (manifestId !== addonId) {
               throw new Error(`manifest.json addon id (${manifestId}) != expected (${addonId})`);
             }
